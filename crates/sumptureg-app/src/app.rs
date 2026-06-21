@@ -13,12 +13,20 @@ pub fn App() -> impl IntoView {
     let (sync_status, set_sync_status) = signal(SyncStatus::Idle);
     provide_context(set_sync_status);
 
+    let (conflict_count, set_conflict_count) = signal(0u32);
+    provide_context(set_conflict_count);
+
     view! {
         <Router>
             <nav class="bottom-nav">
                 <A href="/">"Entry"</A>
                 <A href="/summary">"Summary"</A>
-                <A href="/conflicts">"Conflicts"</A>
+                <A href="/conflicts">
+                    "Conflicts"
+                    {move || (conflict_count.get() > 0).then(|| view! {
+                        <span class="badge">{conflict_count.get()}</span>
+                    })}
+                </A>
                 <StatusIndicator status=sync_status />
             </nav>
             <main>
