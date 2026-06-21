@@ -1,7 +1,8 @@
 [workspace]
-members = ["crates/sumptureg-core"]
+members = ["crates/sumptureg-core", "crates/sumptureg-server"]
 resolver = "2"
 
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+sumptureg-core = { path = "crates/sumptureg-core" }

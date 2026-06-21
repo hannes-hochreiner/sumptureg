@@ -1,0 +1,28 @@
+[package]
+name = "sumptureg-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+sumptureg-core = { workspace = true }
+rustend-server = { git = "https://github.com/hannes-hochreiner/rustend", branch = "main" }
+rustend-core = { git = "https://github.com/hannes-hochreiner/rustend", branch = "main" }
+axum = { version = "0.8", features = ["json"] }
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "postgres", "uuid", "chrono", "json", "migrate", "macros"] }
+tokio = { version = "1", features = ["full"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = "0.8"
+rust-embed = "8"
+mime_guess = "2"
+async-trait = "0.1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4"] }
+tower-http = { version = "0.6", features = ["cors"] }
+
+[dev-dependencies]
+testcontainers = "0.27"
+testcontainers-modules = { version = "0.15", features = ["postgres"] }
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util"] }

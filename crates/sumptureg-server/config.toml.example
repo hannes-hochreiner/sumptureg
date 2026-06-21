@@ -1,0 +1,22 @@
+database_url = "postgres://sumptureg:secret@localhost/sumptureg"
+bind_address = "0.0.0.0:3000"
+
+[[users]]
+name = "Hannes"
+user_id = "aaaaaaaa-0000-0000-0000-000000000001"
+[[users.devices]]
+ip = "10.0.0.1"
+client_id = "bbbbbbbb-0000-0000-0000-000000000001"
+[[users.devices]]
+ip = "10.0.0.2"
+client_id = "bbbbbbbb-0000-0000-0000-000000000002"
+
+[[users]]
+name = "Partner"
+user_id = "aaaaaaaa-0000-0000-0000-000000000002"
+[[users.devices]]
+ip = "10.0.0.3"
+client_id = "bbbbbbbb-0000-0000-0000-000000000003"
+[[users.devices]]
+ip = "10.0.0.4"
+client_id = "bbbbbbbb-0000-0000-0000-000000000004"
