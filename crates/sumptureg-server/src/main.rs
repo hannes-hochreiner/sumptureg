@@ -1,6 +1,4 @@
-mod auth;
-mod config;
-mod assets;
+use sumptureg_server::{auth, config, assets};
 
 #[tokio::main]
 async fn main() {
