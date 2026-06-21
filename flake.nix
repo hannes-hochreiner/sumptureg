@@ -117,6 +117,11 @@
       frontend = frontend;
     };
 
+    nixosModules.default = { pkgs, lib, ... }: {
+      imports = [ ./nixos-module.nix ];
+      services.sumptureg.package = lib.mkDefault self.packages.${pkgs.system}.default;
+    };
+
     devShells.${system}.default = builtins.derivation {
       inherit name;
       inherit system;
