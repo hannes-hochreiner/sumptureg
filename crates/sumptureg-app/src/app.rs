@@ -13,8 +13,8 @@ pub fn App() -> impl IntoView {
     let (sync_status, set_sync_status) = signal(SyncStatus::Idle);
     provide_context(set_sync_status);
 
-    let (conflict_count, set_conflict_count) = signal(0u32);
-    provide_context(set_conflict_count);
+    let conflict_count = use_context::<RwSignal<u32, LocalStorage>>()
+        .unwrap_or_else(|| RwSignal::new_local(0u32));
 
     view! {
         <Router>
