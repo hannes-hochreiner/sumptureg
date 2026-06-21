@@ -3,6 +3,7 @@ use std::collections::HashMap;
 use leptos::prelude::*;
 use rustend_client::{Repository, types::{IndexRange, VersionContent}};
 use sumptureg_core::{Category, Expense};
+use chrono::Datelike;
 
 /// Returns (year, month) for the month 2 full months before today,
 /// i.e. the oldest month that is within the 3-month offline window.
@@ -21,8 +22,6 @@ fn is_within_window(year: i32, month: u32) -> bool {
     let (cy, cm) = window_cutoff();
     (year, month) >= (cy, cm)
 }
-
-use chrono::Datelike;
 
 #[component]
 pub fn Summary() -> impl IntoView {
