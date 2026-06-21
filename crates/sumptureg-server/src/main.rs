@@ -15,7 +15,10 @@ async fn main() {
         .expect("failed to connect to database");
     rustend_server::run_migrations(&pool).await
         .expect("rustend migrations failed");
-    sqlx::migrate!("./migrations").run(&pool).await
+    sqlx::migrate!("./migrations")
+        .set_ignore_missing(true)
+        .run(&pool)
+        .await
         .expect("sumptureg migrations failed");
     let store = rustend_server::ServerStore::new(pool, auth_provider);
     let app = axum::Router::new()
