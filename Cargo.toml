@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/sumptureg-core", "crates/sumptureg-server"]
+members = ["crates/sumptureg-core", "crates/sumptureg-server", "crates/sumptureg-app"]
 resolver = "2"
 
 [workspace.dependencies]
