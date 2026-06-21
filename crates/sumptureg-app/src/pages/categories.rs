@@ -14,7 +14,6 @@ pub fn Categories() -> impl IntoView {
     let (saved, set_saved) = signal(false);
     let refresh_counter = RwSignal::new(0u32);
 
-    // LocalResource avoids Send/Sync bounds on Rc<Repository>
     let categories = LocalResource::new(move || {
         let repo_opt = repo_signal.get();
         let _refresh = refresh_counter.get();
@@ -80,7 +79,7 @@ pub fn Categories() -> impl IntoView {
                         required
                     />
                 </label>
-                <button type="submit">"Add"</button>
+                <button type="submit">"Save"</button>
             </form>
             <Suspense fallback=|| view! { <p>"Loading…"</p> }>
                 {move || Suspend::new(async move {
