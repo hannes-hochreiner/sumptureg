@@ -18,7 +18,7 @@ async fn main() {
         .run(&pool)
         .await
         .expect("sumptureg migrations failed");
-    let store = rustend_server::ServerStore::new(pool, auth_provider);
+    let store = rustend_server::ServerStore::new(pool, auth_provider).trust_real_ip();
     let app = axum::Router::new()
         .nest("/api", rustend_server::router(store))
         .fallback(assets::static_handler);
