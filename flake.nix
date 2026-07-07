@@ -37,18 +37,21 @@
       bash # default shell for vscode terminal, required as the builder for the dev shell, and for scripts Claude may generate.
       firefox
       geckodriver
+      git
       gh
-      (vscode-with-extensions.override {
-        vscodeExtensions = with pkgs.vscode-extensions; [
-          rust-lang.rust-analyzer
-          anthropic.claude-code
-          streetsidesoftware.code-spell-checker
-          fill-labs.dependi
-          tamasfe.even-better-toml
-          bbenoist.nix
-          thenuprojectcontributors.vscode-nushell-lang
-        ];
-      })
+      (pkgs.writeShellScriptBin "code" ''
+        exec ${vscode-with-extensions.override {
+          vscodeExtensions = with pkgs.vscode-extensions; [
+            rust-lang.rust-analyzer
+            anthropic.claude-code
+            streetsidesoftware.code-spell-checker
+            fill-labs.dependi
+            tamasfe.even-better-toml
+            bbenoist.nix
+            thenuprojectcontributors.vscode-nushell-lang
+          ];
+        }}/bin/code --no-sandbox "$@"
+      '')
     ];
     craneLib = (crane.mkLib pkgs).overrideToolchain rustToolchain;
 
@@ -134,6 +137,7 @@
         export PKG_CONFIG_PATH="${pkgs.openssl.dev}/lib/pkgconfig"
         export LD_LIBRARY_PATH="${pkgs.lib.makeLibraryPath [pkgs.openssl]}:$LD_LIBRARY_PATH"
         export name="${name}"
+        export SHELL="${pkgs.nushell}/bin/nu"
         exec nu -e "source start.nu"
       '';
     };
