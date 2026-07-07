@@ -1,0 +1,10 @@
+database_url = "postgres://postgres:postgres@localhost:5432/postgres"
+bind_address  = "127.0.0.1:3000"
+
+[[users]]
+name    = "Local"
+user_id = "aaaaaaaa-0000-0000-0000-000000000001"
+
+[[users.devices]]
+ip        = "127.0.0.1"
+client_id = "bbbbbbbb-0000-0000-0000-000000000001"
