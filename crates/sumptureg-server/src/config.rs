@@ -4,6 +4,8 @@ use serde::Deserialize;
 pub struct Config {
     pub database_url: String,
     pub bind_address: String,
+    #[serde(default)]
+    pub trust_real_ip: bool,
     pub users: Vec<UserConfig>,
 }
 

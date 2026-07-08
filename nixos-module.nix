@@ -5,6 +5,7 @@ let
   configFile = (pkgs.formats.toml { }).generate "sumptureg.toml" {
     database_url = cfg.databaseUrl;
     bind_address = "${cfg.host}:${toString cfg.port}";
+    trust_real_ip = true;
     users = map (u: {
       name = u.name;
       user_id = u.userId;

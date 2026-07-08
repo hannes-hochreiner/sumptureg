@@ -1,4 +1,5 @@
 use sumptureg_server::{auth, config, assets};
+use std::net::SocketAddr;
 
 #[tokio::main]
 async fn main() {
@@ -18,7 +19,10 @@ async fn main() {
         .run(&pool)
         .await
         .expect("sumptureg migrations failed");
-    let store = rustend_server::ServerStore::new(pool, auth_provider).trust_real_ip();
+    let store = {
+        let s = rustend_server::ServerStore::new(pool, auth_provider);
+        if config.trust_real_ip { s.trust_real_ip() } else { s }
+    };
     let app = axum::Router::new()
         .nest("/api", rustend_server::router(store))
         .fallback(assets::static_handler);
@@ -26,5 +30,7 @@ async fn main() {
         .await
         .expect("failed to bind");
     tracing::info!("listening on {}", config.bind_address);
-    axum::serve(listener, app).await.expect("server error");
+    axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>())
+        .await
+        .expect("server error");
 }

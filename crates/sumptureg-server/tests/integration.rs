@@ -67,6 +67,7 @@ async fn build_app(pool: sqlx::PgPool) -> axum::Router {
     let config = Config {
         database_url: String::new(),
         bind_address: String::new(),
+        trust_real_ip: false,
         users: vec![UserConfig {
             name: "Test".into(),
             user_id: "aaaaaaaa-0000-0000-0000-000000000001".into(),

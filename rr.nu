@@ -6,10 +6,24 @@ export def outdated [] {
   cargo outdated --workspace
 }
 
+export def "db reset" [] {
+  docker stop sumptureg-pg | ignore
+  docker rm sumptureg-pg | ignore
+  print "sumptureg-pg container removed — next `run` will start a fresh one"
+}
+
 export def run [] {
-  # start postgres container if not already running
-  if (docker ps --filter "name=sumptureg-pg" --format "{{.Names}}" | str trim | is-empty) {
-    print "Starting sumptureg-pg postgres container..."
+  let running   = (docker ps    --filter "name=sumptureg-pg" --format "{{.Names}}" | str trim | is-not-empty)
+  let exists    = (docker ps -a --filter "name=sumptureg-pg" --format "{{.Names}}" | str trim | is-not-empty)
+
+  if $running {
+    # already up, nothing to do
+  } else if $exists {
+    print "Restarting stopped sumptureg-pg container..."
+    docker start sumptureg-pg
+    sleep 2sec
+  } else {
+    print "Starting new sumptureg-pg container..."
     docker run -d --name sumptureg-pg -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:16
     sleep 2sec
   }

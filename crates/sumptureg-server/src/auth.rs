@@ -52,6 +52,7 @@ mod tests {
         Config {
             database_url: "postgres://test".into(),
             bind_address: "0.0.0.0:3000".into(),
+            trust_real_ip: false,
             users: vec![
                 UserConfig {
                     name: "Alice".into(),
